@@ -1,0 +1,25 @@
+{
+  "$comment": "Generated from ai/registry/shared-settings.json by ai's sync-agents. Do not edit here: change it in ai.",
+  "permissions": {
+    "allow": [
+      "Bash(codex exec -s danger-full-access:*)"
+    ],
+    "deny": [
+      "Bash(gh pr merge:*)",
+      "Bash(git push origin main*)",
+      "Bash(git push origin HEAD:main*)"
+    ]
+  },
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo \"[repo state] branch: $(git branch --show-current 2>/dev/null || echo detached) · worktree: $(git rev-parse --show-toplevel 2>/dev/null)\""
+          }
+        ]
+      }
+    ]
+  }
+}
