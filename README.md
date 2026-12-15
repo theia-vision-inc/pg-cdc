@@ -85,7 +85,7 @@ To try it locally without AWS, run the binary with `sink: { type: stdout }` and 
 
 - [Configuration reference](docs/configuration.md): every key and default, the SNS message format, state and payload stores, telemetry.
 - [Runbook](docs/runbook.md): setup, ECS deployment, handover, slot loss, parked events, alerts, the admin API and the container image.
-- [Design](docs/superpowers/specs/2026-10-14-pg-cdc-design.md): architecture, event model, ordering, parking and leadership.
+- [Original design](docs/superpowers/specs/2026-10-14-pg-cdc-design.md): architecture, event model, ordering, parking and leadership.
 - [Roadmap](docs/roadmap.md): current limitations and planned work.
 - [Benchmarks](docs/benchmarks.md): pg-cdc against Sequin, Debezium Server and pgcdc, with the harness in [`bench/`](bench).
 - [Engineering](docs/engineering.md): building, testing and contributing.

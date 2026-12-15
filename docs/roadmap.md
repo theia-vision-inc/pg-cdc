@@ -1,6 +1,6 @@
 # Roadmap
 
-What pg-cdc does not do today, and what is planned or possible. The [design](superpowers/specs/2026-10-14-pg-cdc-design.md#20-roadmap-later-scope-in-priority-order) has the reasoning and priority order.
+Use the [runbook](runbook.md) for operating procedures and [configuration reference](configuration.md) for supported settings. The [original design](superpowers/specs/2026-10-14-pg-cdc-design.md#20-roadmap-later-scope-in-priority-order) explains the initial priorities.
 
 ## Planned next
 
