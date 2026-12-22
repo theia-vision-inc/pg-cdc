@@ -191,6 +191,7 @@ mod tests {
     use crate::event::{Op, sample_envelope};
     use crate::order::{OrderBy, order_key};
     use serde_json::json;
+    use serde_json::number::NumberTestingExt;
 
     fn columns(names: &[&str]) -> Vec<String> {
         names.iter().map(|name| (*name).to_owned()).collect()
