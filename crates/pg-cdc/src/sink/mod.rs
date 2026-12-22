@@ -191,7 +191,6 @@ mod tests {
     use crate::event::{Op, sample_envelope};
     use crate::order::{OrderBy, order_key};
     use serde_json::json;
-    use serde_json::number::NumberTestingExt;
 
     fn columns(names: &[&str]) -> Vec<String> {
         names.iter().map(|name| (*name).to_owned()).collect()
@@ -203,6 +202,10 @@ mod tests {
 
     fn number(value: &str) -> AttributeValue {
         AttributeValue::Number(value.to_owned())
+    }
+
+    fn json_number(text: &str) -> serde_json::Number {
+        text.parse().unwrap()
     }
 
     #[test]
@@ -246,11 +249,11 @@ mod tests {
                 "doc": {"k": 1},
                 "nothing": null,
                 "blank": "",
-                "huge": serde_json::Number::from_string_unchecked("1".repeat(39)),
-                "wide": serde_json::Number::from_string_unchecked("1".repeat(38)),
-                "vast": serde_json::Number::from_string_unchecked("1e+300".to_owned()),
-                "tiny": serde_json::Number::from_string_unchecked("1.5e-7".to_owned()),
-                "large": serde_json::Number::from_string_unchecked("1e+15".to_owned()),
+                "huge": json_number(&"1".repeat(39)),
+                "wide": json_number(&"1".repeat(38)),
+                "vast": json_number("1e+300"),
+                "tiny": json_number("1.5e-7"),
+                "large": json_number("1e+15"),
             })),
         );
         let names = columns(&[
@@ -286,9 +289,14 @@ mod tests {
 
     #[test]
     fn numbers_in_exponent_form_are_strings_whatever_the_exponent_case() {
-        for text in ["2.5E-200", "1E+15", "-3e7", "0e0"] {
-            let value = Value::Number(serde_json::Number::from_string_unchecked(text.to_owned()));
-            assert_eq!(attribute_value(&value), Some(string(text)), "{text}");
+        for (text, sent) in [
+            ("2.5E-200", "2.5e-200"),
+            ("1E+15", "1e+15"),
+            ("-3e7", "-3e+7"),
+            ("0e0", "0e+0"),
+        ] {
+            let value = Value::Number(json_number(text));
+            assert_eq!(attribute_value(&value), Some(string(sent)), "{text}");
         }
     }
 
@@ -304,7 +312,7 @@ mod tests {
             "1000000000.00000",
             "-0.5",
         ] {
-            let value = Value::Number(serde_json::Number::from_string_unchecked(text.to_owned()));
+            let value = Value::Number(json_number(text));
             assert_eq!(attribute_value(&value), Some(number(text)), "{text}");
         }
         for text in [
@@ -316,7 +324,7 @@ mod tests {
             "1.500000",
             "123456789.123456",
         ] {
-            let value = Value::Number(serde_json::Number::from_string_unchecked(text.to_owned()));
+            let value = Value::Number(json_number(text));
             assert_eq!(attribute_value(&value), Some(string(text)), "{text}");
         }
     }
