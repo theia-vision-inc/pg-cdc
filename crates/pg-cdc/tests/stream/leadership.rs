@@ -1224,7 +1224,7 @@ async fn reply_time_ms(pg: &Postgres) -> TestResult<i64> {
 
 #[tokio::test]
 async fn l1_a_closed_gate_reads_within_the_inflight_bound_and_confirms_no_commit() -> TestResult {
-    const ROWS: i64 = 30_000;
+    const ROWS: i64 = 2_000;
     let pg = Postgres::start().await?;
     orders(&pg).await?;
     let shared = memory();
@@ -1248,7 +1248,7 @@ async fn l1_a_closed_gate_reads_within_the_inflight_bound_and_confirms_no_commit
         .ok_or("the slot has no confirmed position")?;
 
     pg.execute(&format!(
-        "INSERT INTO orders SELECT g, repeat('x', 1000) FROM generate_series(1, {ROWS}) g"
+        "INSERT INTO orders SELECT g, repeat('x', 100000) FROM generate_series(1, {ROWS}) g"
     ))
     .await?;
     let end = pg.current_wal_lsn().await?;
